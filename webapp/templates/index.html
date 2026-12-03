@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs NASA 1995 – tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+  <a class="brand" href="#trafic">Logs du serveur NASA KSC</a>
+  <nav class="sections" aria-label="Sections"><a href="#trafic">Trafic</a><a href="#erreurs">Erreurs</a><a href="#contenu">Contenu</a><a href="#comparaison" id="cmpLink" hidden>Comparaison</a><a href="#benchmark">Benchmark</a></nav>
+  <div class="tools">
+    <div id="periods" class="seg" role="group" aria-label="Période analysée"></div>
+    <button id="refresh" class="pill" title="Relire les fichiers CSV">Actualiser</button>
+    <button id="theme" class="pill">Mode sombre</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section id="trafic" class="hero">
+    <h1 id="headline">Chargement des résultats…</h1>
+    <p id="subline" class="mute" role="status"></p>
+    <div class="chart tall"><canvas id="hours" role="img" aria-label="Requêtes par heure de la journée"></canvas></div>
+    <p id="readout" class="readout" aria-live="polite">Survolez une barre pour le détail d'une heure, cliquez pour la garder en repère.</p>
+    <div class="kpis" id="kpis"></div>
+    <h2 class="plain">À retenir</h2>
+    <ul class="insights" id="insights"></ul>
+  </section>
+  <div id="erreurs" class="cols">
+    <section>
+      <div class="sec-head"><h2>Codes HTTP</h2><span class="acts"><button id="toggle" class="link">Voir en pourcentage</button><a class="link" data-export="status" download>Exporter CSV</a></span></div>
+      <ul class="bars" id="status"></ul>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Pages introuvables (404)</h2><a class="link" data-export="errors_404" download>Exporter CSV</a></div>
+      <ul class="bars err" id="e404"></ul>
+    </section>
+  </div>
+  <div id="contenu">
+    <section>
+      <div class="sec-head"><h2>Pages les plus visitées</h2><span class="acts"><input type="search" data-list="pages" placeholder="Filtrer les pages" aria-label="Filtrer les pages"><a class="link" data-export="top_pages" download>Exporter CSV</a></span></div>
+      <ul class="bars" id="pages"></ul>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Machines les plus actives</h2><span class="acts"><input type="search" data-list="hosts" placeholder="Filtrer les hôtes" aria-label="Filtrer les hôtes"><a class="link" data-export="top_hosts" download>Exporter CSV</a></span></div>
+      <ul class="bars" id="hosts"></ul>
+    </section>
+  </div>
+  <section id="comparaison" hidden>
+    <div class="sec-head"><h2>Comparaison des périodes</h2></div>
+    <div class="chart"><canvas id="cmp" role="img" aria-label="Part du trafic par heure selon la période"></canvas></div>
+    <p class="mute">Part du trafic de chaque période à chaque heure : la forme des courbes se compare même quand les volumes diffèrent.</p>
+    <div class="scroll"><table id="cmpTable"></table></div>
+  </section>
+  <section id="benchmark">
+    <div class="sec-head"><h2>Performance du pipeline Spark</h2>
+      <span class="acts"><span class="seg" role="group" aria-label="Mesure"><button class="pill" data-metric="time" aria-pressed="true">Temps</button><button class="pill" data-metric="rate" aria-pressed="false">Débit</button></span><a class="link" data-export="benchmark" download>Exporter CSV</a></span></div>
+    <div class="chart"><canvas id="bench" role="img" aria-label="Performance par jeu de données"></canvas></div>
+    <p id="benchNote" class="mute"></p>
+    <div class="scroll"><table id="benchTable"></table></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

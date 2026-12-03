@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Données volumineuses
+*.log
+NASA_access_log_*
+data/
+datasets/
+
+# Résultats générés
+*.csv
+*.png
+*.jpg
+
+# Système
+.DS_Store
+Thumbs.db
